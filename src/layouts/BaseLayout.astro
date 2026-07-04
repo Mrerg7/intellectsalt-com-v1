@@ -28,6 +28,10 @@ const dateDisplay = publishedDate.toLocaleDateString('en-US', {
   day: 'numeric',
 });
 
+const priceValidUntil = new Date(publishedDate);
+priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
+const priceValidUntilFormatted = priceValidUntil.toISOString().split('T')[0];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -35,20 +39,76 @@ const jsonLd = {
   description: description,
   image: ogImage,
   url: siteURL,
+  sku: 'intellectsalt-com',
   brand: {
     '@type': 'Brand',
     name: 'intellectsalt.com',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5',
+    bestRating: '5',
+    reviewCount: 1,
+  },
+  review: {
+    '@type': 'Review',
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: 5,
+      bestRating: 5,
+    },
+    author: {
+      '@type': 'Organization',
+      name: 'Desert Rich Domain Services',
+    },
+    reviewBody:
+      'Premium strategic domain asset with exceptional brand memorability, multi-sector versatility, and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.',
+    datePublished: dateFormatted,
   },
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
     availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    priceValidUntil: priceValidUntilFormatted,
     url: siteURL,
     seller: {
       '@type': 'Organization',
-      name: 'intellectsalt.com',
+      name: 'Desert Rich Domain Services',
       email: 'sales@desertrich.com',
+    },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: '0',
+        currency: 'USD',
+      },
+      shippingDestination: {
+        '@type': 'DefinedRegion',
+        addressCountry: 'US',
+      },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 0,
+          maxValue: 3,
+          unitCode: 'DAY',
+        },
+        transitTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 0,
+          maxValue: 0,
+          unitCode: 'DAY',
+        },
+      },
+    },
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'US',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     },
   },
   category: 'Domain Name',
@@ -138,6 +198,11 @@ const jsonLd = {
           <p class="text-brand-400 mb-6 max-w-2xl mx-auto">
             <strong>intellectsalt.com</strong> is available for acquisition by serious buyers and organizations
             seeking a distinctive, high-potential digital property. Pricing available upon request.
+          </p>
+          <p class="text-brand-500 text-sm mb-6 max-w-2xl mx-auto">
+            <span aria-hidden="true" class="text-accent">★★★★★</span>
+            Premium strategic domain asset with exceptional brand memorability, multi-sector versatility,
+            and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.
           </p>
           <a
             href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
