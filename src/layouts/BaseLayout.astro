@@ -13,12 +13,24 @@ const {
   title,
   description,
   image = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public',
-  canonicalURL = 'https://intellectsalt.com/',
+  canonicalURL: canonicalURLProp,
   publishedDate = new Date(),
 } = Astro.props;
 
 const siteName = 'intellectsalt.com';
-const siteURL = 'https://intellectsalt.com';
+const siteURL = 'https://intellectsalt.com/';
+
+function resolveCanonicalURL(pathname: string): string {
+  const normalizedPath =
+    pathname === '/index.html' || pathname === '' ? '/' : pathname;
+  const url = new URL(normalizedPath, siteURL);
+  if (!url.pathname.includes('.') && !url.pathname.endsWith('/')) {
+    url.pathname = `${url.pathname}/`;
+  }
+  return url.href;
+}
+
+const canonicalURL = canonicalURLProp ?? resolveCanonicalURL(Astro.url.pathname);
 const ogImage = image;
 const currentYear = new Date().getFullYear();
 const dateFormatted = publishedDate.toISOString().split('T')[0];
