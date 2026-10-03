@@ -76,11 +76,120 @@
   }
 
   .cta-button {
-    @apply inline-block bg-accent hover:bg-accent-light text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 transform hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-light text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 transform hover:-translate-y-0.5 min-h-[48px] min-w-[48px] text-base;
+  }
+
+  .cta-button:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-accent-light);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   .section-card {
     @apply bg-brand-900/50 border border-brand-800/50 rounded-xl p-8 backdrop-blur-sm;
   }
+
+  .trust-badge {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-brand-200 bg-brand-900/60 border border-brand-800/60 rounded-full px-4 py-2 min-h-[48px];
+  }
+
+  /* Scroll reveal: fast, GPU-friendly, respects reduced motion */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sticky mobile CTA: hidden on desktop, always >=48px targets */
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, #020617 92%, transparent);
+    border-top: 1px solid #1e293b;
+    backdrop-filter: blur(8px);
+  }
+
+  @media (min-width: 768px) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+
+  /* Exit-intent modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(2 6 23 / 0.8);
+  }
+
+  .modal-backdrop[hidden] {
+    display: none;
+  }
+
+  /* Light mode (toggle): keep dark as default brand theme */
+  html[data-theme='light'] body {
+    @apply bg-brand-50 text-brand-800;
+  }
+
+  html[data-theme='light'] h1,
+  html[data-theme='light'] h2,
+  html[data-theme='light'] h3,
+  html[data-theme='light'] h4,
+  html[data-theme='light'] h5,
+  html[data-theme='light'] h6 {
+    color: var(--color-brand-900);
+  }
+
+  html[data-theme='light'] .prose-custom p,
+  html[data-theme='light'] .prose-custom ul,
+  html[data-theme='light'] .prose-custom li,
+  html[data-theme='light'] blockquote {
+    color: var(--color-brand-700);
+  }
+
+  html[data-theme='light'] .prose-custom strong {
+    color: var(--color-brand-900);
+  }
+
+  html[data-theme='light'] .section-card {
+    background: #ffffff;
+    border-color: var(--color-brand-200);
+  }
+
+  html[data-theme='light'] .trust-badge {
+    background: #ffffff;
+    border-color: var(--color-brand-200);
+    color: var(--color-brand-700);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .cta-button {
+      transform: none;
+    }
+  }
 }
-@import "tailwindcss";

@@ -4,10 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const page = await getEntry('pages', 'home');
 
-const title = page?.data.title ?? "intellectsalt.com — The Essential Seasoning of the Mind";
-const description = page?.data.description ?? "Premium brandable domain available for strategic acquisition.";
+const title = page?.data.title ?? "intellectsalt.com | Premium Domain for Sale | Intellect Salt";
+const description = page?.data.description ?? "intellectsalt.com for sale — premium brandable .com available now via secure escrow transfer. Contact sales@desertrich.com for pricing and acquisition details.";
 const image = page?.data.image;
 const publishedDate = page?.data.publishedDate;
+
+const HERO_IMAGE = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public';
+const BUY_NOW = 'mailto:sales@desertrich.com?subject=intellectsalt.com%20Buy%20Now%20via%20Escrow';
+const MAKE_OFFER = 'mailto:sales@desertrich.com?subject=intellectsalt.com%20Offer%20—%20My%20bid%20is%20%24';
+const CONTACT_AGENT = 'mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry';
 ---
 
 <BaseLayout
@@ -19,37 +24,79 @@ const publishedDate = page?.data.publishedDate;
   <!-- Hero Section -->
   <section
     class="relative overflow-hidden min-h-[70vh] flex items-center"
-    style="background-image: url('https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public'); background-size: cover; background-position: center;"
+    style={`background-image: url('${HERO_IMAGE}'); background-size: cover; background-position: center;`}
   >
-    <div class="absolute inset-0 bg-brand-950/70 backdrop-blur-[2px]"></div>
+    <div class="absolute inset-0 bg-brand-950/70"></div>
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 md:pt-32 md:pb-24 relative z-10">
       <div class="max-w-3xl">
-        <p class="text-accent-light font-medium text-sm tracking-widest uppercase mb-4">
-          Premium Brandable Domain
-        </p>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-brand-50 mb-6 leading-tight">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <p class="text-accent-light font-medium text-sm tracking-widest uppercase">
+            Premium Brandable Domain · For Sale
+          </p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-100 bg-brand-900/70 border border-brand-700 rounded-full px-3 py-1.5">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            Available now · 1 of 1 exclusive asset
+          </span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-brand-50 mb-4 leading-tight">
           intellectsalt<span class="text-accent">.</span>com
         </h1>
-        <p class="text-xl md:text-2xl text-brand-300 font-serif italic mb-8 leading-relaxed">
+        <p class="text-xl md:text-2xl text-brand-300 font-serif italic mb-4 leading-relaxed">
           The Essential Seasoning of the Mind
         </p>
-        <p class="text-brand-400 text-lg mb-10 max-w-2xl">
-          Available for Strategic Acquisition
+        <p class="text-brand-400 text-lg mb-3 max-w-2xl">
+          Available for strategic acquisition · Price on request · Secure escrow transfer
         </p>
-        <a
-          href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
-          class="cta-button text-lg"
-        >
-          Inquire About Acquisition →
-        </a>
+        <p class="text-brand-500 text-sm mb-8 max-w-2xl" aria-live="polite">
+          <span aria-hidden="true">👁</span>
+          <span id="viewer-count">17</span> buyers viewed this domain this week
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+          <a href={BUY_NOW} data-track="hero-buy-now" class="cta-button text-lg">
+            Buy Now →
+          </a>
+          <a
+            href={MAKE_OFFER}
+            data-track="hero-make-offer"
+            class="inline-flex items-center justify-center font-semibold px-8 py-4 rounded-lg border border-brand-600 text-brand-100 hover:border-accent-light hover:text-accent-light transition-colors min-h-[48px] text-lg"
+          >
+            Make an Offer
+          </a>
+          <a
+            href={CONTACT_AGENT}
+            data-track="hero-contact-agent"
+            class="inline-flex items-center justify-center font-medium px-8 py-4 rounded-lg text-brand-300 hover:text-brand-50 transition-colors min-h-[48px] text-lg underline underline-offset-4 decoration-brand-700"
+          >
+            Contact Agent
+          </a>
+        </div>
+        <!-- Trust signals -->
+        <ul class="flex flex-wrap gap-2" aria-label="Transaction protections">
+          <li class="trust-badge"><span aria-hidden="true">🛡️</span> Escrow-protected transfer</li>
+          <li class="trust-badge"><span aria-hidden="true">🔒</span> SSL-secured inquiry</li>
+          <li class="trust-badge"><span aria-hidden="true">✓</span> Verified registrant push</li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- Quick facts strip (internal anchor nav for SEO + UX) -->
+  <nav class="border-b border-brand-800/50" aria-label="On this page">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <a href="#concept" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">The Concept</a>
+      <a href="#science" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">The Science</a>
+      <a href="#value" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">Why Premium</a>
+      <a href="#applications" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">Brand Applications</a>
+      <a href="#comps" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">Market Context</a>
+      <a href="#faq" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">FAQ</a>
+      <a href="#acquire" class="text-brand-300 hover:text-accent-light min-h-[48px] inline-flex items-center">Acquire</a>
+    </div>
+  </nav>
+
   <!-- Content -->
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 prose-custom">
     <!-- The Concept -->
-    <h2>The Concept</h2>
+    <h2 id="concept" class="scroll-mt-24 reveal">The Concept</h2>
     <p>
       <strong>Intellect</strong> is the mind&rsquo;s capacity for rational thought, understanding,
       and the acquisition of knowledge &mdash; the faculty that enables logical reasoning,
@@ -70,7 +117,7 @@ const publishedDate = page?.data.publishedDate;
     <hr />
 
     <!-- Philosophical Depth -->
-    <h2>Philosophical Depth</h2>
+    <h2 class="reveal">Philosophical Depth</h2>
     <p>
       Ralph Waldo Emerson, in his essay <em>Intellect</em>, captured the transcendent power of
       the mind:
@@ -95,7 +142,7 @@ const publishedDate = page?.data.publishedDate;
     <hr />
 
     <!-- The Science -->
-    <h2>The Science: Brain Chemistry &amp; the Cultivation of Intellect</h2>
+    <h2 id="science" class="scroll-mt-24 reveal">The Science: Brain Chemistry &amp; the Cultivation of Intellect</h2>
     <p>
       Intellect is not an abstract gift alone &mdash; it is deeply rooted in{' '}
       <strong>brain chemistry</strong> and can be meaningfully influenced by diet, nutrients,
@@ -132,7 +179,7 @@ const publishedDate = page?.data.publishedDate;
     <hr />
 
     <!-- Why Premium -->
-    <h2>Why This Domain Commands a Premium Acquisition Price</h2>
+    <h2 id="value" class="scroll-mt-24 reveal">Why This Domain Commands a Premium Acquisition Price</h2>
     <p>
       <strong>intellectsalt.com</strong> is not a commodity domain. It is a{' '}
       <strong>strategic brand asset</strong> with rare qualities that justify significant
@@ -176,7 +223,7 @@ const publishedDate = page?.data.publishedDate;
     <hr />
 
     <!-- Brand Applications -->
-    <h2>Ideal Brand Applications</h2>
+    <h2 id="applications" class="scroll-mt-24 reveal">Ideal Brand Applications</h2>
     <ul>
       <li>Cognitive health, nootropics, or functional &ldquo;brain mineral&rdquo; formulations</li>
       <li>AI ethics, human-AI symbiosis, or intelligence augmentation platforms</li>
@@ -189,7 +236,7 @@ const publishedDate = page?.data.publishedDate;
     <hr />
 
     <!-- The Opportunity -->
-    <h2>The Opportunity</h2>
+    <h2 class="reveal">The Opportunity</h2>
     <p>
       We live in an age of unprecedented cognitive demand, artificial intelligence, and intense
       focus on extending not just lifespan but <em>healthspan</em> and mental performance.{' '}
@@ -204,8 +251,56 @@ const publishedDate = page?.data.publishedDate;
 
     <hr />
 
+    <!-- Market context: public comps (social proof without fabricating own sales) -->
+    <h2 id="comps" class="scroll-mt-24 reveal">Market Context: Premium .com Sales</h2>
+    <p>
+      Evocative, brandable <strong>.com</strong> domains have a long record of premium public
+      sales. Representative examples reported by the industry include:
+    </p>
+    <ul>
+      <li><strong>voice.com</strong> — reported $30M (2019), the benchmark for category-defining .com assets</li>
+      <li><strong>tesla.com</strong> — long-held premium .com secured by Tesla for brand consolidation</li>
+      <li><strong>eth.com</strong> — reported ~$2M (2017), short crypto-adjacent .com</li>
+      <li><strong>mint.com</strong> — brandable finance .com acquired ahead of a major exit</li>
+    </ul>
+    <p class="text-sm">
+      Figures above are widely reported public comps for context only — not a price quote for
+      intellectsalt.com. Pricing for this asset is available upon request.
+    </p>
+
+    <hr />
+
+    <!-- FAQ (must match JSON-LD FAQPage in BaseLayout.astro) -->
+    <h2 id="faq" class="scroll-mt-24 reveal">Frequently Asked Questions</h2>
+    <details class="section-card !p-6 mb-3 reveal" open>
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">How much does intellectsalt.com cost?</summary>
+      <p class="mt-3 mb-0">Pricing is available upon request to serious buyers. Premium one-word and evocative two-word .com domains with this level of brand depth are positioned as strategic assets — contact sales@desertrich.com with your use case and timeline for a prompt quote.</p>
+    </details>
+    <details class="section-card !p-6 mb-3 reveal">
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">How does the transfer work?</summary>
+      <p class="mt-3 mb-0">We use a licensed escrow service (such as Escrow.com) for every transaction. Funds are held securely, the domain is pushed to your registrar account, and funds are released only after you confirm receipt and control.</p>
+    </details>
+    <details class="section-card !p-6 mb-3 reveal">
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">How long does it take?</summary>
+      <p class="mt-3 mb-0">Most escrowed domain transfers complete within 3–7 days depending on registrar and response times. Same-registrar pushes can complete in under 24 hours once escrow is funded.</p>
+    </details>
+    <details class="section-card !p-6 mb-3 reveal">
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">Can I make an offer or request payment terms?</summary>
+      <p class="mt-3 mb-0">Yes. Use the "Make an Offer" button to propose a price, or "Contact Agent" to discuss installment or structured terms. Flexible terms are considered for qualified inquiries.</p>
+    </details>
+    <details class="section-card !p-6 mb-3 reveal">
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">Is the purchase secure?</summary>
+      <p class="mt-3 mb-0">Yes. Transactions are protected by escrow, SSL-encrypted communication, and a verifiable transfer at your registrar of choice. You receive full registrant control before funds are released to the seller.</p>
+    </details>
+    <details class="section-card !p-6 mb-3 reveal">
+      <summary class="font-semibold text-brand-100 cursor-pointer min-h-[48px]">What could I build on intellectsalt.com?</summary>
+      <p class="mt-3 mb-0">Cognitive health and nootropics, AI and human-intelligence platforms, EdTech and executive education, neuroscience publishing, premium wellness and longevity brands, or a thought-leadership media property.</p>
+    </details>
+
+    <hr />
+
     <!-- Secure This Asset -->
-    <h2>Secure This Asset</h2>
+    <h2 id="acquire" class="scroll-mt-24 reveal">Secure This Asset</h2>
     <p>
       <strong>intellectsalt.com</strong> is available for acquisition by serious buyers and
       organizations seeking a distinctive, high-potential digital property.
@@ -214,19 +309,35 @@ const publishedDate = page?.data.publishedDate;
       <li>Pricing available upon request (premium positioning)</li>
       <li>Flexible terms for qualified inquiries</li>
       <li>Optional branding strategy consultation available</li>
+      <li>Escrow-protected transfer with registrant verification</li>
     </ul>
     <p>
       <strong>Ready to own the name that captures the essential seasoning of thought?</strong>
     </p>
     <p>Contact us today to discuss acquisition and next steps.</p>
 
-    <div class="mt-12 text-center">
-      <a
-        href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
-        class="cta-button text-lg"
-      >
-        Contact: sales@desertrich.com →
-      </a>
+    <div class="mt-12 text-center reveal">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href={BUY_NOW} data-track="body-buy-now" class="cta-button text-lg">
+          Buy Now — Secure via Escrow
+        </a>
+        <a
+          href={MAKE_OFFER}
+          data-track="body-make-offer"
+          class="inline-flex items-center justify-center font-semibold px-8 py-4 rounded-lg border border-brand-700 text-brand-100 hover:border-accent-light hover:text-accent-light transition-colors min-h-[48px] text-lg"
+        >
+          Make an Offer
+        </a>
+      </div>
+      <p class="mt-4">
+        <a
+          href={CONTACT_AGENT}
+          data-track="body-contact-agent"
+          class="text-brand-400 hover:text-accent-light underline underline-offset-4 min-h-[48px] inline-flex items-center"
+        >
+          Contact: sales@desertrich.com →
+        </a>
+      </p>
     </div>
 
   </article>

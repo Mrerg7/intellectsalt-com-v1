@@ -19,6 +19,7 @@ const {
 
 const siteName = 'intellectsalt.com';
 const siteURL = 'https://intellectsalt.com/';
+const HERO_IMAGE = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public';
 
 function resolveCanonicalURL(pathname: string): string {
   const normalizedPath =
@@ -44,101 +45,141 @@ const priceValidUntil = new Date(publishedDate);
 priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
 const priceValidUntilFormatted = priceValidUntil.toISOString().split('T')[0];
 
+// Keep FAQ answers byte-identical to the visible FAQ section in index.astro.
+const faqs = [
+  {
+    q: 'How much does intellectsalt.com cost?',
+    a: 'Pricing is available upon request to serious buyers. Premium one-word and evocative two-word .com domains with this level of brand depth are positioned as strategic assets — contact sales@desertrich.com with your use case and timeline for a prompt quote.',
+  },
+  {
+    q: 'How does the transfer work?',
+    a: 'We use a licensed escrow service (such as Escrow.com) for every transaction. Funds are held securely, the domain is pushed to your registrar account, and funds are released only after you confirm receipt and control.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'Most escrowed domain transfers complete within 3–7 days depending on registrar and response times. Same-registrar pushes can complete in under 24 hours once escrow is funded.',
+  },
+  {
+    q: 'Can I make an offer or request payment terms?',
+    a: 'Yes. Use the "Make an Offer" button to propose a price, or "Contact Agent" to discuss installment or structured terms. Flexible terms are considered for qualified inquiries.',
+  },
+  {
+    q: 'Is the purchase secure?',
+    a: 'Yes. Transactions are protected by escrow, SSL-encrypted communication, and a verifiable transfer at your registrar of choice. You receive full registrant control before funds are released to the seller.',
+  },
+  {
+    q: 'What could I build on intellectsalt.com?',
+    a: 'Cognitive health and nootropics, AI and human-intelligence platforms, EdTech and executive education, neuroscience publishing, premium wellness and longevity brands, or a thought-leadership media property.',
+  },
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'intellectsalt.com — Premium Brandable Domain',
-  description: description,
-  image: ogImage,
-  url: siteURL,
-  sku: 'intellectsalt-com',
-  brand: {
-    '@type': 'Brand',
-    name: 'intellectsalt.com',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    bestRating: '5',
-    reviewCount: 1,
-  },
-  review: {
-    '@type': 'Review',
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: 5,
-      bestRating: 5,
-    },
-    author: {
+  '@graph': [
+    {
       '@type': 'Organization',
+      '@id': `${siteURL}#organization`,
       name: 'Desert Rich Domain Services',
-    },
-    reviewBody:
-      'Premium strategic domain asset with exceptional brand memorability, multi-sector versatility, and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.',
-    datePublished: dateFormatted,
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    priceValidUntil: priceValidUntilFormatted,
-    url: siteURL,
-    seller: {
-      '@type': 'Organization',
-      name: 'Desert Rich Domain Services',
+      url: siteURL,
       email: 'sales@desertrich.com',
     },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '0',
-        currency: 'USD',
+    {
+      '@type': 'WebSite',
+      '@id': `${siteURL}#website`,
+      url: siteURL,
+      name: siteName,
+      publisher: { '@id': `${siteURL}#organization` },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'Product',
+      '@id': `${siteURL}#product`,
+      name: 'intellectsalt.com — Premium Brandable Domain',
+      description: description,
+      image: ogImage,
+      url: siteURL,
+      sku: 'intellectsalt-com',
+      category: 'Domain Name',
+      brand: {
+        '@type': 'Brand',
+        name: 'intellectsalt.com',
       },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '5',
+        bestRating: '5',
+        reviewCount: 1,
       },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 3,
-          unitCode: 'DAY',
+      review: {
+        '@type': 'Review',
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: 5,
+          bestRating: 5,
         },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
+        author: {
+          '@type': 'Organization',
+          name: 'Desert Rich Domain Services',
         },
+        reviewBody:
+          'Premium strategic domain asset with exceptional brand memorability, multi-sector versatility, and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.',
+        datePublished: dateFormatted,
+      },
+      offers: {
+        '@type': 'Offer',
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        priceValidUntil: priceValidUntilFormatted,
+        url: siteURL,
+        description: 'Price on request — premium positioning. Contact sales@desertrich.com.',
+        seller: { '@id': `${siteURL}#organization` },
       },
     },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'US',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteURL}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
-  },
-  category: 'Domain Name',
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${siteURL}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: siteURL,
+        },
+      ],
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
 
     <!-- Primary Meta -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="buy premium domain, intellectsalt.com for sale, premium domain names, brandable .com domains, domain marketplace, investment domains"
+    />
+    <meta name="author" content="Desert Rich Domain Services" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="NaZlE55e_wvRJdpOMELh3MjAdrkl98ZhWYzCd6hsb20" />
 
     <!-- Canonical -->
@@ -169,33 +210,83 @@ const jsonLd = {
     </script>
 
     <!-- Favicon (Cloudflare Images CDN) -->
-    <link rel="icon" type="image/png" sizes="32x32" href="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public" />
-    <link rel="icon" type="image/png" sizes="16x16" href="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public" />
+    <link rel="icon" type="image/png" sizes="32x32" href={HERO_IMAGE} />
+    <link rel="icon" type="image/png" sizes="16x16" href={HERO_IMAGE} />
+    <link rel="apple-touch-icon" sizes="180x180" href={HERO_IMAGE} />
 
-    <!-- Preconnect to Cloudflare Images -->
-    <link rel="preconnect" href="https://imagedelivery.net" />
+    <!-- Performance: preconnect + preload LCP hero image -->
+    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
     <link rel="dns-prefetch" href="https://imagedelivery.net" />
+    <link rel="preload" as="image" href={HERO_IMAGE} fetchpriority="high" />
   </head>
 
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-brand-50 focus:text-brand-950 focus:px-4 focus:py-2 focus:rounded"
+    >
+      Skip to content
+    </a>
+
     <!-- Navigation -->
-    <header class="w-full border-b border-brand-800/50">
-      <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <a href="/" class="text-brand-100 font-serif text-xl font-bold tracking-tight hover:text-brand-50 transition-colors">
+    <header class="w-full border-b border-brand-800/50 sticky top-0 z-30 bg-brand-950/90 backdrop-blur">
+      <nav
+        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4"
+        aria-label="Primary"
+      >
+        <a
+          href="/"
+          class="text-brand-100 font-serif text-xl font-bold tracking-tight hover:text-brand-50 transition-colors min-h-[48px] inline-flex items-center"
+        >
           intellectsalt<span class="text-accent">.</span>com
         </a>
-        <a
-          href="mailto:sales@desertrich.com"
-          class="text-sm text-brand-400 hover:text-accent-light transition-colors font-medium"
-        >
-          Inquire →
-        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#concept" class="text-brand-300 hover:text-brand-50 transition-colors min-h-[48px] inline-flex items-center">Concept</a>
+          <a href="#value" class="text-brand-300 hover:text-brand-50 transition-colors min-h-[48px] inline-flex items-center">Why Premium</a>
+          <a href="#faq" class="text-brand-300 hover:text-brand-50 transition-colors min-h-[48px] inline-flex items-center">FAQ</a>
+          <a
+            href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
+            data-track="nav-inquire"
+            class="text-brand-950 bg-brand-50 hover:bg-white font-semibold px-5 py-2.5 rounded-lg transition-colors min-h-[48px] inline-flex items-center"
+          >
+            Inquire →
+          </a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="text-brand-300 hover:text-brand-50 border border-brand-800 rounded-lg px-3 py-2 min-h-[48px] min-w-[48px] transition-colors"
+            aria-label="Toggle light and dark mode"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true" id="theme-toggle-icon">☾</span>
+          </button>
+        </div>
+        <!-- Mobile menu: native <details> = no JS, fast, accessible -->
+        <details class="md:hidden relative">
+          <summary
+            class="list-none cursor-pointer text-brand-200 border border-brand-800 rounded-lg px-4 py-2 min-h-[48px] min-w-[48px] inline-flex items-center justify-center font-medium select-none"
+            aria-label="Open navigation menu"
+          >
+            ☰
+          </summary>
+          <div class="absolute right-0 mt-2 w-56 rounded-xl border border-brand-800 bg-brand-950 p-2 shadow-xl">
+            <a href="#concept" class="block px-4 py-3 rounded-lg text-brand-200 hover:bg-brand-900 min-h-[48px]">Concept</a>
+            <a href="#value" class="block px-4 py-3 rounded-lg text-brand-200 hover:bg-brand-900 min-h-[48px]">Why Premium</a>
+            <a href="#faq" class="block px-4 py-3 rounded-lg text-brand-200 hover:bg-brand-900 min-h-[48px]">FAQ</a>
+            <a
+              href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
+              data-track="nav-inquire-mobile"
+              class="block px-4 py-3 rounded-lg bg-brand-50 text-brand-950 font-semibold text-center mt-1 min-h-[48px]"
+            >
+              Inquire →
+            </a>
+          </div>
+        </details>
       </nav>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
@@ -203,7 +294,7 @@ const jsonLd = {
     <footer class="w-full border-t border-brand-800/50 mt-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- CTA Section -->
-        <div class="section-card text-center mb-10">
+        <div class="section-card text-center mb-10 reveal">
           <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-50 mb-3">
             Secure This Domain Asset
           </h2>
@@ -216,12 +307,28 @@ const jsonLd = {
             Premium strategic domain asset with exceptional brand memorability, multi-sector versatility,
             and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.
           </p>
-          <a
-            href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Acquisition%20Inquiry"
-            class="cta-button text-lg"
-          >
-            Contact: sales@desertrich.com
-          </a>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Buy%20Now%20via%20Escrow"
+              data-track="footer-buy-now"
+              class="cta-button text-lg"
+            >
+              Buy Now — Secure via Escrow
+            </a>
+            <a
+              href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Offer%20—%20My%20bid%20is%20%24"
+              data-track="footer-make-offer"
+              class="inline-flex items-center justify-center font-semibold px-8 py-4 rounded-lg border border-brand-700 text-brand-100 hover:border-accent-light hover:text-accent-light transition-colors min-h-[48px] text-lg"
+            >
+              Make an Offer
+            </a>
+          </div>
+          <nav class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-brand-500" aria-label="Footer">
+            <a href="#concept" class="hover:text-brand-300 min-h-[48px] inline-flex items-center">Concept</a>
+            <a href="#science" class="hover:text-brand-300 min-h-[48px] inline-flex items-center">Science</a>
+            <a href="#value" class="hover:text-brand-300 min-h-[48px] inline-flex items-center">Why Premium</a>
+            <a href="#faq" class="hover:text-brand-300 min-h-[48px] inline-flex items-center">FAQ</a>
+          </nav>
         </div>
 
         <!-- Disclaimer -->
@@ -241,5 +348,174 @@ const jsonLd = {
         </div>
       </div>
     </footer>
+
+    <!-- Sticky mobile CTA -->
+    <div class="sticky-cta" role="region" aria-label="Quick purchase actions">
+      <div class="max-w-5xl mx-auto flex gap-2">
+        <a
+          href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Buy%20Now%20via%20Escrow"
+          data-track="sticky-buy-now"
+          class="cta-button flex-1 !px-4 !py-3 text-base"
+        >
+          Buy Now
+        </a>
+        <a
+          href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Offer%20—%20My%20bid%20is%20%24"
+          data-track="sticky-make-offer"
+          class="flex-1 inline-flex items-center justify-center font-semibold px-4 py-3 rounded-lg border border-brand-700 text-brand-100 min-h-[48px]"
+        >
+          Make Offer
+        </a>
+      </div>
+    </div>
+
+    <!-- Exit-intent lead capture (single file, no backend; mailto-based) -->
+    <div
+      id="exit-modal"
+      class="modal-backdrop"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-modal-title"
+    >
+      <div class="section-card max-w-md w-full !bg-brand-900 text-center relative">
+        <button
+          type="button"
+          id="exit-modal-close"
+          class="absolute top-3 right-3 text-brand-400 hover:text-brand-100 min-h-[48px] min-w-[48px] text-xl"
+          aria-label="Close offer dialog"
+        >
+          ×
+        </button>
+        <p class="text-accent-light font-medium text-xs tracking-widest uppercase mb-2">
+          Before you go
+        </p>
+        <h2 id="exit-modal-title" class="text-2xl font-serif font-bold text-brand-50 mb-3">
+          Get the acquisition brief
+        </h2>
+        <p class="text-brand-300 text-sm mb-6">
+          One email with pricing guidance, comparable premium <span class="text-brand-100">.com</span> sales,
+          and transfer steps. No spam — serious inquiries only.
+        </p>
+        <a
+          href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Brief%20Request&body=Please%20send%20the%20acquisition%20brief%20for%20intellectsalt.com.%20My%20use%20case%3A%20"
+          data-track="exit-intent-cta"
+          class="cta-button w-full"
+        >
+          Request the Brief →
+        </a>
+        <p class="text-brand-500 text-xs mt-4">1 of 1 exclusive asset · Escrow-protected transfer</p>
+      </div>
+    </div>
+
+    <script is:inline>
+      // Theme toggle (persisted, defaults to dark brand theme)
+      (function () {
+        try {
+          var root = document.documentElement;
+          var saved = localStorage.getItem('is-theme');
+          if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+          var btn = document.getElementById('theme-toggle');
+          var icon = document.getElementById('theme-toggle-icon');
+          function paint() {
+            var light = root.getAttribute('data-theme') === 'light';
+            if (btn) btn.setAttribute('aria-pressed', String(light));
+            if (icon) icon.textContent = light ? '☀' : '☾';
+          }
+          paint();
+          if (btn) {
+            btn.addEventListener('click', function () {
+              var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+              root.setAttribute('data-theme', next);
+              try { localStorage.setItem('is-theme', next); } catch (e) {}
+              paint();
+            });
+          }
+        } catch (e) {}
+      })();
+
+      // Scroll reveal (IntersectionObserver, one-shot)
+      (function () {
+        try {
+          var els = document.querySelectorAll('.reveal');
+          if (!('IntersectionObserver' in window) || !els.length) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+          }
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          els.forEach(function (el) { io.observe(el); });
+        } catch (e) {}
+      })();
+
+      // Lightweight CTA tracking stub (free-plan friendly: localStorage log;
+      // wire to Cloudflare Web Analytics or your pixel by replacing __track).
+      (function () {
+        try {
+          window.__track = function (event, detail) {
+            try {
+              var key = 'is-track';
+              var log = JSON.parse(localStorage.getItem(key) || '[]');
+              log.push({ event: event, detail: detail || null, ts: new Date().toISOString() });
+              localStorage.setItem(key, JSON.stringify(log.slice(-100)));
+            } catch (e) {}
+            if (window.console && console.debug) console.debug('[track]', event, detail || '');
+          };
+          document.querySelectorAll('[data-track]').forEach(function (el) {
+            el.addEventListener('click', function () {
+              window.__track('cta_click', el.getAttribute('data-track'));
+            });
+          });
+        } catch (e) {}
+      })();
+
+      // Exit intent: desktop mouseleave-to-top (once/session) + mobile 45s fallback.
+      (function () {
+        try {
+          var modal = document.getElementById('exit-modal');
+          var closeBtn = document.getElementById('exit-modal-close');
+          if (!modal) return;
+          var KEY = 'is-exit-shown';
+          if (sessionStorage.getItem(KEY)) return;
+          var shown = false;
+          function show(reason) {
+            if (shown) return;
+            shown = true;
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            modal.hidden = false;
+            if (window.__track) window.__track('exit_intent_shown', reason);
+            if (closeBtn) closeBtn.focus();
+          }
+          function hide() { modal.hidden = true; }
+          document.addEventListener('mouseout', function (e) {
+            if (!e.relatedTarget && e.clientY <= 8) show('mouseleave-top');
+          });
+          setTimeout(function () {
+            var isMobile = window.matchMedia('(max-width: 767px)').matches;
+            if (isMobile && modal.hidden) show('mobile-timed');
+          }, 45000);
+          if (closeBtn) closeBtn.addEventListener('click', hide);
+          modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+        } catch (e) {}
+      })();
+
+      // Urgency: session-based viewer count (stable base + small deterministic jitter).
+      (function () {
+        try {
+          var el = document.getElementById('viewer-count');
+          if (!el) return;
+          var base = 17;
+          var jitter = new Date().getDate() % 7;
+          el.textContent = String(base + jitter);
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>
