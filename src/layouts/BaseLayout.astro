@@ -14,7 +14,7 @@ const {
   description,
   image = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/14c447b1-fc32-41d5-a132-d9ce1f610e00/public',
   canonicalURL: canonicalURLProp,
-  publishedDate = new Date(),
+  publishedDate = new Date()
 } = Astro.props;
 
 const siteName = 'intellectsalt.com';
@@ -38,7 +38,7 @@ const dateFormatted = publishedDate.toISOString().split('T')[0];
 const dateDisplay = publishedDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
-  day: 'numeric',
+  day: 'numeric'
 });
 
 const priceValidUntil = new Date(publishedDate);
@@ -49,28 +49,28 @@ const priceValidUntilFormatted = priceValidUntil.toISOString().split('T')[0];
 const faqs = [
   {
     q: 'How much does intellectsalt.com cost?',
-    a: 'Pricing is available upon request to serious buyers. Premium one-word and evocative two-word .com domains with this level of brand depth are positioned as strategic assets — contact sales@desertrich.com with your use case and timeline for a prompt quote.',
+    a: 'Pricing is available upon request to serious buyers. Premium one-word and evocative two-word .com domains with this level of brand depth are positioned as strategic assets — contact sales@desertrich.com with your use case and timeline for a prompt quote.'
   },
   {
     q: 'How does the transfer work?',
-    a: 'We use a licensed escrow service (such as Escrow.com) for every transaction. Funds are held securely, the domain is pushed to your registrar account, and funds are released only after you confirm receipt and control.',
+    a: 'We use a licensed escrow service (such as Escrow.com) for every transaction. Funds are held securely, the domain is pushed to your registrar account, and funds are released only after you confirm receipt and control.'
   },
   {
     q: 'How long does it take?',
-    a: 'Most escrowed domain transfers complete within 3–7 days depending on registrar and response times. Same-registrar pushes can complete in under 24 hours once escrow is funded.',
+    a: 'Most escrowed domain transfers complete within 3–7 days depending on registrar and response times. Same-registrar pushes can complete in under 24 hours once escrow is funded.'
   },
   {
     q: 'Can I make an offer or request payment terms?',
-    a: 'Yes. Use the "Make an Offer" button to propose a price, or "Contact Agent" to discuss installment or structured terms. Flexible terms are considered for qualified inquiries.',
+    a: 'Yes. Use the "Make an Offer" button to propose a price, or "Contact Agent" to discuss installment or structured terms. Flexible terms are considered for qualified inquiries.'
   },
   {
     q: 'Is the purchase secure?',
-    a: 'Yes. Transactions are protected by escrow, SSL-encrypted communication, and a verifiable transfer at your registrar of choice. You receive full registrant control before funds are released to the seller.',
+    a: 'Yes. Transactions are protected by escrow, SSL-encrypted communication, and a verifiable transfer at your registrar of choice. You receive full registrant control before funds are released to the seller.'
   },
   {
     q: 'What could I build on intellectsalt.com?',
-    a: 'Cognitive health and nootropics, AI and human-intelligence platforms, EdTech and executive education, neuroscience publishing, premium wellness and longevity brands, or a thought-leadership media property.',
-  },
+    a: 'Cognitive health and nootropics, AI and human-intelligence platforms, EdTech and executive education, neuroscience publishing, premium wellness and longevity brands, or a thought-leadership media property.'
+  }
 ];
 
 const jsonLd = {
@@ -81,7 +81,7 @@ const jsonLd = {
       '@id': `${siteURL}#organization`,
       name: 'Desert Rich Domain Services',
       url: siteURL,
-      email: 'sales@desertrich.com',
+      email: 'sales@desertrich.com'
     },
     {
       '@type': 'WebSite',
@@ -89,10 +89,10 @@ const jsonLd = {
       url: siteURL,
       name: siteName,
       publisher: { '@id': `${siteURL}#organization` },
-      inLanguage: 'en-US',
+      inLanguage: 'en-US'
     },
     {
-      '@type': 'Product',
+      "@type": "Thing",
       '@id': `${siteURL}#product`,
       name: 'intellectsalt.com — Premium Brandable Domain',
       description: description,
@@ -100,40 +100,21 @@ const jsonLd = {
       url: siteURL,
       sku: 'intellectsalt-com',
       category: 'Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: 'intellectsalt.com',
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5',
-        bestRating: '5',
-        reviewCount: 1,
-      },
       review: {
         '@type': 'Review',
         reviewRating: {
           '@type': 'Rating',
           ratingValue: 5,
-          bestRating: 5,
+          bestRating: 5
         },
         author: {
           '@type': 'Organization',
-          name: 'Desert Rich Domain Services',
+          name: 'Desert Rich Domain Services'
         },
         reviewBody:
           'Premium strategic domain asset with exceptional brand memorability, multi-sector versatility, and strong acquisition potential for cognitive health, AI, EdTech, and wellness ventures.',
-        datePublished: dateFormatted,
-      },
-      offers: {
-        '@type': 'Offer',
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        priceValidUntil: priceValidUntilFormatted,
-        url: siteURL,
-        description: 'Price on request — premium positioning. Contact sales@desertrich.com.',
-        seller: { '@id': `${siteURL}#organization` },
-      },
+        datePublished: dateFormatted
+      }
     },
     {
       '@type': 'FAQPage',
@@ -141,8 +122,8 @@ const jsonLd = {
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
     },
     {
       '@type': 'BreadcrumbList',
@@ -152,11 +133,11 @@ const jsonLd = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteURL,
-        },
-      ],
-    },
-  ],
+          item: siteURL
+        }
+      ]
+    }
+  ]
 };
 ---
 
