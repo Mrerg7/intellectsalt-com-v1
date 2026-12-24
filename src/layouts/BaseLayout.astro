@@ -191,9 +191,9 @@ const jsonLd = {
     </script>
 
     <!-- Favicon (Cloudflare Images CDN) -->
-    <link rel="icon" type="image/png" sizes="32x32" href={HERO_IMAGE} />
-    <link rel="icon" type="image/png" sizes="16x16" href={HERO_IMAGE} />
-    <link rel="apple-touch-icon" sizes="180x180" href={HERO_IMAGE} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Performance: preconnect + preload LCP hero image -->
     <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
@@ -293,7 +293,7 @@ const jsonLd = {
               href="mailto:sales@desertrich.com?subject=intellectsalt.com%20Buy%20Now%20via%20Escrow"
               data-track="footer-buy-now"
               class="cta-button text-lg"
-            >
+            ><img src="/images/desertrich-mark.webp" alt="" width="28" height="28" loading="lazy" decoding="async" aria-hidden="true" style="width:28px;height:28px;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:0.45rem;box-shadow:0 0 0 1px rgba(244,200,92,0.35);flex-shrink:0;" />
               Buy Now — Secure via Escrow
             </a>
             <a
